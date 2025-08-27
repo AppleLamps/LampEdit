@@ -97,8 +97,23 @@ const Composer: React.FC<ComposerProps> = ({
     setShowImageTools(false);
   };
 
+  // Close the image tools panel when a generation is triggered
+  const handleGenerateWithImagen = async () => {
+    // Close immediately on click
+    setShowImageTools(false);
+    await generateWithImagen();
+  };
+
+  const handleStartGeneration = () => {
+    // Close immediately on click
+    setShowImageTools(false);
+    startGeneration();
+  };
+
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 w-[min(100%,48rem)] px-4">
+    <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[min(100%,48rem)] px-4 pointer-events-none">
+      {/* re-enable interactions inside */}
+      <div className="pointer-events-auto">
       {showImageTools && (
         <div className="mb-4 relative">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl blur-xl opacity-60"></div>
@@ -149,7 +164,7 @@ const Composer: React.FC<ComposerProps> = ({
                   />
                   <button
                     type="button"
-                    onClick={generateWithImagen}
+                    onClick={handleGenerateWithImagen}
                     disabled={!imagePrompt.trim() || imagenBusy}
                     aria-busy={imagenBusy}
                     className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all duration-200 ${
@@ -197,7 +212,7 @@ const Composer: React.FC<ComposerProps> = ({
           </div>
         </div>
       )}
-      <div className="relative">
+  <div className="relative">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl blur-xl opacity-60"></div>
         <div className="relative bg-white/70 backdrop-blur-md border border-white/60 rounded-2xl shadow-xl">
           <div className="flex items-center justify-between mb-6 p-5">
@@ -264,7 +279,7 @@ const Composer: React.FC<ComposerProps> = ({
               </div>
               <button
                 type="button"
-                onClick={startGeneration}
+                onClick={handleStartGeneration}
                 disabled={!canStart || isGenerating}
                 aria-busy={isGenerating}
                 className={`h-12 px-8 flex items-center gap-2 rounded-xl font-semibold transition-all duration-200 ${
@@ -289,6 +304,7 @@ const Composer: React.FC<ComposerProps> = ({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

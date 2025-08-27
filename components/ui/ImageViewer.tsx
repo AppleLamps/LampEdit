@@ -57,29 +57,31 @@ export default function ImageViewer({
   }, [zoom]);
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
+  <div className="w-full max-w-4xl mx-auto mb-40 md:mb-48">
       <div className="relative">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl blur-xl opacity-60"></div>
         <div className="relative bg-white/60 backdrop-blur-sm border border-white/50 rounded-3xl overflow-hidden shadow-2xl">
           {/* Image Container */}
           <div
-            className={`relative overflow-auto ${isFullscreen ? 'fixed inset-0 z-50 bg-black' : 'aspect-square max-h-[600px]'}`}
+            className={`relative ${isFullscreen ? 'fixed inset-0 z-50 bg-black overflow-auto' : 'overflow-auto'}`}
             onClick={isFullscreen ? toggleFullscreen : undefined}
           >
-            <img
-              ref={imageRef}
-              src={src}
-              alt="Generated image"
-              className={`w-full h-full object-contain transition-transform duration-200 ${
-                isFullscreen ? 'cursor-zoom-out' : 'cursor-zoom-in'
-              }`}
-              onClick={!isFullscreen ? toggleFullscreen : undefined}
-            />
+            <div className={`${isFullscreen ? 'min-h-screen' : ''} w-full flex items-center justify-center p-4`}>
+              <img
+                ref={imageRef}
+                src={src}
+                alt="Generated image"
+                className={`max-w-full max-h-[70vh] h-auto w-auto object-contain transition-transform duration-200 ${
+                  isFullscreen ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                }`}
+                onClick={!isFullscreen ? toggleFullscreen : undefined}
+              />
+            </div>
           </div>
 
-          {/* Controls Overlay */}
+          {/* Controls placed BELOW the image */}
           {!isFullscreen && (
-            <div className="absolute bottom-6 left-6 right-6">
+            <div className="p-4">
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl blur-lg opacity-60"></div>
                 <div className="relative bg-white/80 backdrop-blur-md border border-white/50 rounded-2xl p-4 shadow-xl">

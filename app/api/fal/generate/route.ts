@@ -1,18 +1,22 @@
 import { NextResponse } from "next/server";
 import { fal } from "@fal-ai/client";
 
-if (!process.env.FAL_KEY) {
-  throw new Error("FAL_KEY environment variable is not set.");
-}
-
-// Configure fal client with API key
-fal.config({
-  credentials: process.env.FAL_KEY
-});
-
 export async function POST(req: Request) {
   console.log("=== fal.ai Generate API Called ===");
   try {
+    // Ensure API key is configured at request time (avoid module-level crash in dev)
+    if (!process.env.FAL_KEY) {
+      return NextResponse.json(
+        { error: "FAL_KEY environment variable is not set on the server." },
+        { status: 500 }
+      );
+    }
+
+    // Configure fal client with API key
+    fal.config({
+      credentials: process.env.FAL_KEY
+    });
+
     const contentType = req.headers.get("content-type") || "";
     console.log("Content-Type:", contentType);
 

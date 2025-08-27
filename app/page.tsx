@@ -11,7 +11,7 @@ const ImageStudio: React.FC = () => {
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
-  const [generatedImageText, setGeneratedImageText] = useState<string>("");
+  // Removed AI Analysis text feature
 
   const [showImageTools, setShowImageTools] = useState(false);
   const [imagePrompt, setImagePrompt] = useState("");
@@ -32,7 +32,6 @@ const ImageStudio: React.FC = () => {
     setPrompt("");
     setNegativePrompt("");
     setGeneratedImageUrl(null);
-    setGeneratedImageText("");
     setImageFile(null);
     setGeneratedImage(null);
     setImagePrompt("");
@@ -115,7 +114,6 @@ const ImageStudio: React.FC = () => {
     if (!canStart) return;
     setIsGenerating(true);
     setGeneratedImageUrl(null);
-    setGeneratedImageText("");
 
     const form = new FormData();
     form.append("prompt", prompt);
@@ -151,7 +149,6 @@ const ImageStudio: React.FC = () => {
       
       if (json.success) {
         setGeneratedImageUrl(json.imageUrl);
-        setGeneratedImageText(json.text || "");
       } else {
         console.error("Generation failed:", json.error);
         alert(`Generation failed: ${json.error}`);
@@ -185,7 +182,9 @@ const ImageStudio: React.FC = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto px-4 pt-8 pb-6">
+      <div
+        className={"container mx-auto px-4 pt-8 transition-[padding] duration-200 " + (showImageTools ? "pb-[22rem]" : "pb-40")}
+      >
         <div className="max-w-6xl mx-auto">
           <div>
             <div className="max-w-2xl mx-auto">
@@ -221,28 +220,6 @@ const ImageStudio: React.FC = () => {
                     onDownload={downloadImage}
                     onReset={resetAll}
                   />
-                  {generatedImageText && (
-                    <div className="relative">
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl blur-xl opacity-60"></div>
-                      <div className="relative p-6 bg-white/80 backdrop-blur-sm border border-white/50 rounded-2xl shadow-lg">
-                        <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-                            </svg>
-                          </div>
-                          <div>
-                            <h3 className="font-semibold text-gray-900 mb-2 text-lg">
-                              AI Analysis
-                            </h3>
-                            <p className="text-gray-700 leading-relaxed">
-                              {generatedImageText}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               ) : (
                 <div className="relative">
