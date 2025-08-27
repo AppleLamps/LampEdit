@@ -1,0 +1,408 @@
+{
+  "links": [
+    {
+      "url": "https://openrouter.ai/docs/api-reference/list-models-filtered-by-user-provider-preferences",
+      "title": "List models filtered by user provider preferences | OpenR..."
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/api-keys/update-api-key",
+      "title": "Update API key | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/model-routing",
+      "title": "Model Routing | Dynamic AI Model Selection and Fallback |...",
+      "description": "Dynamically route requests to models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/streaming",
+      "title": "API Streaming | Real-time Model Responses in OpenRouter |...",
+      "description": "Learn how to implement streaming responses with OpenRouter's API. Complete guide to Server-Sent Events (SSE) and real-time model outputs."
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/provider-routing",
+      "title": "Provider Routing | Intelligent Multi-Provider Request Rou...",
+      "description": "Route requests to the best provider"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/api-keys/delete-api-key",
+      "title": "Delete API key | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/api-keys/list-api-keys",
+      "title": "List API keys | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/overview",
+      "title": "OpenRouter API Reference | Complete API Documentation | O...",
+      "description": "An overview of OpenRouter's API"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/multimodal/image-generation",
+      "title": "OpenRouter Image Generation | Complete Documentation | Op...",
+      "description": "How to generate images with OpenRouter models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/api-keys/get-current-api-key",
+      "title": "Get current API key | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/open-ai-sdk",
+      "title": "OpenAI SDK Integration | OpenRouter SDK Support | OpenRou...",
+      "description": "Using OpenRouter with OpenAI SDK"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/vercel-ai-sdk",
+      "title": "Vercel AI SDK Integration | OpenRouter SDK Support | Open...",
+      "description": "Using OpenRouter with Vercel AI SDK"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/zdr",
+      "title": "Zero Data Retention | How OpenRouter gives you control ov...",
+      "description": "How OpenRouter gives you control over your data"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/errors",
+      "title": "API Error Handling | OpenRouter Error Documentation | Ope...",
+      "description": "API Errors"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/mcp-servers",
+      "title": "Using MCP Servers with OpenRouter | OpenRouter | Document...",
+      "description": "Use MCP Servers with OpenRouter"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/list-endpoints-for-a-model",
+      "title": "List endpoints for a model | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/api-keys/get-api-key",
+      "title": "Get API key | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/list-available-models",
+      "title": "List available models | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/app-attribution",
+      "title": "App Attribution | OpenRouter Documentation | OpenRouter |...",
+      "description": "Get your app featured in OpenRouter rankings and analytics"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/api-keys/create-api-key",
+      "title": "Create API key | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/create-a-coinbase-charge",
+      "title": "Create a Coinbase charge | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/usage-accounting",
+      "title": "Usage Accounting | Track AI Model Usage with OpenRouter |...",
+      "description": "Learn how to track AI model usage including prompt tokens, completion tokens, and cached tokens without additional API calls."
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/zero-completion-insurance",
+      "title": "Zero Completion Insurance | No Charge for Zero Token Resp...",
+      "description": "OpenRouter will not charge you for zero token responses"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/list-available-providers",
+      "title": "List available providers | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/tool-calling",
+      "title": "Tool & Function Calling | Use Tools with OpenRouter | Ope...",
+      "description": "Use tools in your prompts"
+    },
+    {
+      "url": "https://openrouter.ai/docs/quickstart",
+      "title": "OpenRouter Quickstart Guide | Developer Documentation | O...",
+      "description": "Get started with OpenRouter"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/organization-management",
+      "title": "OpenRouter Organization Management | Developer Documentat...",
+      "description": "Manage teams and shared resources with OpenRouter organizations"
+    },
+    {
+      "url": "https://openrouter.ai/docs/overview/models",
+      "title": "OpenRouter Models | Access 400+ AI Models Through One API...",
+      "description": "One API for hundreds of models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/get-credits",
+      "title": "Get credits | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/message-transforms",
+      "title": "Message Transforms | Pre-process AI Model Inputs with Ope...",
+      "description": "Transform prompt messages"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/prompt-caching",
+      "title": "Prompt Caching | Reduce AI Model Costs with OpenRouter | ...",
+      "description": "Cache prompt messages"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/oauth-pkce",
+      "title": "OAuth PKCE | Secure Authentication for OpenRouter | OpenR...",
+      "description": "Connect your users to OpenRouter"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/langfuse",
+      "title": "Langfuse Integration | OpenRouter SDK Support | OpenRoute...",
+      "description": "Using OpenRouter with Langfuse"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/get-a-generation",
+      "title": "Get a generation | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/xcode",
+      "title": "Xcode Integration | OpenRouter Apple Intelligence Support...",
+      "description": "Using OpenRouter with Apple Intelligence in Xcode"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/limits",
+      "title": "API Rate Limits | Configure Usage Limits in OpenRouter | ...",
+      "description": "Rate Limits"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/authentication",
+      "title": "API Authentication | OpenRouter OAuth and API Keys | Open...",
+      "description": "API Authentication"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/completion",
+      "title": "Completion | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/multimodal/audio",
+      "title": "OpenRouter Audio Inputs | Complete Documentation | OpenRo...",
+      "description": "How to send audio files to OpenRouter models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/multimodal/pdfs",
+      "title": "OpenRouter PDF Inputs | Complete Documentation | OpenRout...",
+      "description": "How to send PDFs to OpenRouter models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/faq",
+      "title": "OpenRouter FAQ | Developer Documentation | OpenRouter | D...",
+      "description": "Common questions about OpenRouter"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/reasoning-tokens",
+      "title": "Reasoning Tokens | Enhanced AI Model Reasoning with OpenR...",
+      "description": "Learn how to use reasoning tokens to enhance AI model outputs. Implement step-by-step reasoning traces for better decision making and transparency."
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/parameters",
+      "title": "API Parameters | Configure OpenRouter API Requests | Open...",
+      "description": "Learn about all available parameters for OpenRouter API requests. Configure temperature, max tokens, top_p, and other model-specific settings."
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/web-search",
+      "title": "Web Search | Add Real-time Web Data to AI Model Responses...",
+      "description": "Model-agnostic grounding"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/structured-outputs",
+      "title": "Structured Outputs | Enforce JSON Schema in OpenRouter AP...",
+      "description": "Return structured data from your models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/mastra",
+      "title": "Mastra Integration | OpenRouter SDK Support | OpenRouter ...",
+      "description": "Using OpenRouter with Mastra"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/authentication/exchange-authorization-code-for-api-key",
+      "title": "Exchange authorization code for API key | OpenRouter | Do..."
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/lang-chain",
+      "title": "LangChain Integration | OpenRouter SDK Support | OpenRout...",
+      "description": "Using OpenRouter with LangChain"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/chat-completion",
+      "title": "Chat completion | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/multimodal/overview",
+      "title": "OpenRouter Multimodal | Complete Documentation | OpenRout...",
+      "description": "Send images, PDFs, and audio to OpenRouter models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/sitemap.xml"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/user-tracking",
+      "title": "User Tracking | Track Your Users with OpenRouter | OpenRo...",
+      "description": "Learn how to use the user parameter to track your own user IDs with OpenRouter. Improve caching performance and get detailed reporting on your sub-users."
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/for-providers",
+      "title": "Provider Integration | Add Your AI Models to OpenRouter |...",
+      "description": "Learn how to integrate your AI models with OpenRouter. Complete guide for providers to make their models available through OpenRouter's unified API."
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/provisioning-api-keys",
+      "title": "Provisioning API Keys | Programmatic Control of OpenRoute...",
+      "description": "Manage API keys programmatically"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/pydantic-ai",
+      "title": "PydanticAI Integration | OpenRouter SDK Support | OpenRou...",
+      "description": "Using OpenRouter with PydanticAI"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api-reference/analytics/get-activity",
+      "title": "Get Activity | OpenRouter | Documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/multimodal/images",
+      "title": "OpenRouter Image Inputs | Complete Documentation | OpenRo...",
+      "description": "How to send images to OpenRouter models"
+    },
+    {
+      "url": "https://openrouter.ai/docs/community/frameworks-overview",
+      "title": "Integration Frameworks | OpenRouter SDK and Library Suppo...",
+      "description": "Using OpenRouter with Popular Frameworks"
+    },
+    {
+      "url": "https://openrouter.ai/docs/overview/principles",
+      "title": "Principles | OpenRouter's Core Values and Mission | OpenR...",
+      "description": "Core principles and values of OpenRouter"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/latency-and-performance",
+      "title": "Latency and Performance | Minimizing Gateway Latency | Op...",
+      "description": "Understanding OpenRouter's performance characteristics"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/byok",
+      "title": "BYOK | Use Your Own Provider Keys with OpenRouter | OpenR...",
+      "description": "Bring your own provider API keys"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/presets",
+      "title": "Presets | Configuration Management for AI Models | OpenRo...",
+      "description": "Manage your LLM configurations"
+    },
+    {
+      "url": "https://openrouter.ai/docs/use-cases/crypto-api",
+      "title": "Crypto API | Purchase Credits with Cryptocurrency | OpenR...",
+      "description": "Purchase credits with crypto"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/privacy-and-logging",
+      "title": "Privacy, Logging, and Data Collection | Keeping your data...",
+      "description": "Making sure your data is safe"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/uptime-optimization",
+      "title": "Uptime Optimization | Maximize AI Model Availability | Op...",
+      "description": "OpenRouter tracks provider availability"
+    },
+    {
+      "url": "https://openrouter.ai/docs"
+    },
+    {
+      "url": "https://openrouter.ai/docs/models",
+      "title": "Access 400+ AI Models Through One API - OpenRouter",
+      "description": "Supported Parameters. The supported_parameters array indicates which OpenAI-compatible parameters work with each model: tools - Function calling capabilities ..."
+    },
+    {
+      "url": "https://openrouter.ai/docs/principles",
+      "title": "Principles | OpenRouter's Core Values and Mission",
+      "description": "OpenRouter helps developers source and optimize AI usage. We believe the future is multi-model and multi-provider. Why OpenRouter?"
+    },
+    {
+      "url": "https://openrouter.ai/docs/features/images-and-pdfs",
+      "title": "OpenRouter Images & PDFs | Complete Documentation",
+      "description": "OpenRouter supports sending images and PDFs via the API. This guide will show you how to work with both file types using our API. Both images and PDFs ..."
+    },
+    {
+      "url": "https://openrouter.ai/docs/llms.txt",
+      "title": "llms.txt - OpenRouter",
+      "description": "OpenRouter | Documentation ## Docs - [Quickstart](https://openrouter.ai/docs/quickstart.mdx): Get started with OpenRouter's unified API for hundreds of AI ..."
+    }
+  ],
+  "id": "jHxdQyO9VeoJKyDlTeWfQ",
+  "startedAt": "2025-08-26T22:07:03.289Z",
+  "endedAt": "2025-08-26T22:07:05.742Z",
+  "endpoint": "map",
+  "formState": {
+    "extractSetupCompleted": false,
+    "urls": [],
+    "extractSchema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "company_mission": {
+          "type": "string"
+        },
+        "supports_sso": {
+          "type": "boolean"
+        },
+        "is_open_source": {
+          "type": "boolean"
+        },
+        "is_in_yc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "extractPrompt": "Extract the company details, following the schema.",
+    "enableWebSearch": false,
+    "options": {
+      "onlyMainContent": true,
+      "parsePDF": true,
+      "stealthMode": false,
+      "excludeTags": [],
+      "includeTags": [],
+      "waitFor": "",
+      "timeout": "",
+      "maxAge": "2 days",
+      "ignoreSitemap": false,
+      "crawlEntireDomain": false,
+      "sitemap": "include",
+      "limit": "10",
+      "maxDepth": "",
+      "excludePaths": [],
+      "includePaths": [],
+      "includeSubdomains": false,
+      "search": "",
+      "scrapeContentFromSearchResults": true,
+      "timeBasedSearch": "",
+      "location": "",
+      "prompt": ""
+    },
+    "formats": [
+      "markdown"
+    ],
+    "sources": [
+      "web"
+    ],
+    "categories": [],
+    "jsonSchema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "company_name": {
+          "type": "string"
+        },
+        "company_description": {
+          "type": "string"
+        }
+      }
+    },
+    "agent": {},
+    "url": "openrouter.ai/docs",
+    "endpoint": "map"
+  },
+  "status": "success",
+  "version": "4_Aor8lTgwrkmJhahjjw5"
+}
