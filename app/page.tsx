@@ -133,8 +133,16 @@ const ImageStudio: React.FC = () => {
       }
     }
 
+    // Determine which API to use based on the selected model
+    let apiEndpoint = "/api/openrouter/generate";
+    if (selectedModel.includes("fal-ai/flux-pro/kontext/max")) {
+      apiEndpoint = "/api/fal/generate";
+    } else if (selectedModel.includes("imagen")) {
+      apiEndpoint = "/api/imagen/generate";
+    }
+
     try {
-      const resp = await fetch("/api/openrouter/generate", {
+      const resp = await fetch(apiEndpoint, {
         method: "POST",
         body: form,
       });
@@ -204,7 +212,7 @@ const ImageStudio: React.FC = () => {
               />
             </div>
 
-            <div className="max-w-4xl mx-auto pb-16 pt-35
+            <div className="max-w-4xl mx-auto pb-16 pt-15
             ">
               {generatedImageUrl ? (
                 <div className="space-y-6">
