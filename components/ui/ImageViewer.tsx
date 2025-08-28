@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import React, { useState, useRef, useEffect } from "react";
 import { Download, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
@@ -63,7 +64,12 @@ export default function ImageViewer({
         <div className="relative bg-white/60 backdrop-blur-sm border border-white/50 rounded-3xl overflow-hidden shadow-2xl">
           {/* Image Container */}
           <div
-            className={`relative ${isFullscreen ? 'fixed inset-0 z-50 bg-black overflow-auto' : 'overflow-auto'}`}
+            className={`relative ${
+              isFullscreen
+                ? 'fixed inset-0 z-50 bg-black overflow-auto'
+                : // Constrain viewer height so it never hides behind the fixed Composer
+                  'overflow-auto max-h-[calc(100vh-220px)] md:max-h-[calc(100vh-260px)]'
+            }`}
             onClick={isFullscreen ? toggleFullscreen : undefined}
           >
             <div className={`${isFullscreen ? 'min-h-screen' : ''} w-full flex items-center justify-center p-4`}>
@@ -71,7 +77,11 @@ export default function ImageViewer({
                 ref={imageRef}
                 src={src}
                 alt="Generated image"
-                className={`max-w-full max-h-[70vh] h-auto w-auto object-contain transition-transform duration-200 ${
+                className={`max-w-full ${
+                  isFullscreen
+                    ? 'max-h-[98vh]'
+                    : 'max-h-[calc(100vh-240px)] md:max-h-[calc(100vh-280px)]'
+                } h-auto w-auto object-contain transition-transform duration-200 ${
                   isFullscreen ? 'cursor-zoom-out' : 'cursor-zoom-in'
                 }`}
                 onClick={!isFullscreen ? toggleFullscreen : undefined}

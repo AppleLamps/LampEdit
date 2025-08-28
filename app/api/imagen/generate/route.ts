@@ -9,9 +9,19 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const prompt = (body?.prompt as string) || "";
-    const model = (body?.model as string) || "imagen-4.0-fast-generate-001";
+    const contentType = req.headers.get("content-type") || "";
+    let prompt = "";
+    let model = "imagen-4.0-fast-generate-001";
+
+    if (contentType.includes("multipart/form-data")) {
+      const form = await req.formData();
+      prompt = (form.get("prompt") as string) || "";
+      model = (form.get("model") as string) || model;
+    } else {
+      const body = await req.json().catch(() => ({}));
+      prompt = (body?.prompt as string) || "";
+      model = (body?.model as string) || model;
+    }
 
     if (!prompt) {
       return NextResponse.json({ error: "Missing prompt" }, { status: 400 });
@@ -30,11 +40,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "No image returned" }, { status: 500 });
     }
 
-    return NextResponse.json({
-      image: {
-        imageBytes: image.imageBytes,
-        mimeType: image.mimeType || "image/png",
-      },
+    // Return the raw image bytes so client can call resp.blob()
+    const bytes = Buffer.from(image.imageBytes, "base64");
+    return new Response(bytes, {
+      status: 200,
+      headers: {
+        "Content-Type": image.mimeType || "image/png",
+        "Cache-Control": "no-store"
+      }
     });
   } catch (error) {
     console.error("Error generating image:", error);

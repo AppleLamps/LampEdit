@@ -84,7 +84,7 @@ export async function POST(req: Request) {
     });
 
     // Make request to fal.ai API
-    const result = await fal.subscribe("fal-ai/flux-pro/kontext/max", {
+  const result = await fal.subscribe(model, {
       input: input,
       logs: true,
       onQueueUpdate: (update) => {

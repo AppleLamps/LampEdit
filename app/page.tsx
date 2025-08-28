@@ -55,17 +55,29 @@ const ImageStudio: React.FC = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        let serverErr = `HTTP ${response.status}`;
+        try {
+          const errJson = await response.json();
+          serverErr = errJson?.error || serverErr;
+        } catch {
+          const errText = await response.text();
+          if (errText) serverErr = errText;
+        }
+        throw new Error(serverErr);
       }
 
       const data = await response.json();
-      if (data.success && data.enhancedPrompt) {
+      if (data?.success && typeof data.enhancedPrompt === "string" && data.enhancedPrompt.trim()) {
         setPrompt(data.enhancedPrompt);
       } else {
-        console.error("Failed to enhance prompt:", data.error);
+        const errMsg = data?.error || "No enhanced prompt returned";
+        console.error("Failed to enhance prompt:", errMsg);
+        alert(`Enhance failed: ${errMsg}`);
       }
     } catch (error) {
       console.error("Error enhancing prompt:", error);
+      const message = error instanceof Error ? error.message : String(error);
+      alert(`Enhance failed: ${message}`);
     } finally {
       setIsEnhancing(false);
     }

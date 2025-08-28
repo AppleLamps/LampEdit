@@ -20,8 +20,9 @@ export async function POST(req: Request) {
 
     const form = await req.formData();
 
-    const prompt = (form.get("prompt") as string) || "";
-    const model = (form.get("model") as string) || "google/gemini-2.5-flash-image-preview:free";
+  const prompt = (form.get("prompt") as string) || "";
+  // Enforce Gemini 2.5 Flash Image on OpenRouter
+  const model = "google/gemini-2.5-flash-image-preview:free";
     const negativePrompt = (form.get("negativePrompt") as string) || undefined;
 
     const imageFile = form.get("imageFile");
@@ -32,18 +33,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing prompt" }, { status: 400 });
     }
 
-    // Prepare the messages array for OpenRouter API
-    const messages: any[] = [];
+  // Types for OpenRouter message payload
+  type ORTextPart = { type: "text"; text: string };
+  type ORImageUrlPart = { type: "image_url"; image_url: { url: string } };
+  type ORUserContentPart = ORTextPart | ORImageUrlPart;
+  type ORMessage = { role: "user"; content: ORUserContentPart[] };
 
-    // Build the content array for the user message
-    const content: any[] = [{ type: "text", text: prompt }];
+  // Prepare the messages array for OpenRouter API
+  const messages: ORMessage[] = [];
+
+  // Build the content array for the user message
+  const content: ORUserContentPart[] = [{ type: "text", text: prompt }];
 
     // Add negative prompt to the main prompt if provided
     let fullPrompt = prompt;
     if (negativePrompt) {
       fullPrompt += `\n\nAvoid: ${negativePrompt}`;
     }
-    content[0].text = fullPrompt;
+    if (content[0].type === "text") {
+      content[0].text = fullPrompt;
+    }
 
     // Add image if provided
     if (imageFile && imageFile instanceof File) {
@@ -148,19 +157,6 @@ export async function POST(req: Request) {
         );
       }
       
-      // Check for other finish reasons that indicate no image generation
-      if (choice.finish_reason === "length" || choice.finish_reason === "stop") {
-        if (!message.content || message.content.trim() === "") {
-          return NextResponse.json(
-            { 
-              error: "Model completed but generated no content. Try a more specific image generation prompt.",
-              type: "no_content"
-            },
-            { status: 400 }
-          );
-        }
-      }
-      
       if (message) {
         // Check multiple possible response formats
         if (message.images && message.images.length > 0) {
@@ -195,7 +191,19 @@ export async function POST(req: Request) {
           }
         }
         
-        // If no image found, return helpful error
+        // If no image found yet, check if text is truly empty; otherwise return no-image error
+        const textEmpty = !message?.content || (typeof message.content === 'string' && message.content.trim() === '');
+        if (textEmpty) {
+          return NextResponse.json(
+            { 
+              error: "Model completed but generated no content. Try a more specific image generation prompt.",
+              type: "no_content",
+              finishReason: choice.finish_reason
+            },
+            { status: 400 }
+          );
+        }
+
         console.error("No image found in response. Choice:", JSON.stringify(choice, null, 2));
         return NextResponse.json(
           { 

@@ -4,57 +4,88 @@ if (!process.env.OPENROUTER_API_KEY) {
   throw new Error("OPENROUTER_API_KEY environment variable is not set.");
 }
 
-const SYSTEM_PROMPT = `**Role:**
-You are an expert prompt engineer specializing in generating precise and focused prompts for the Flux-Kontext-Max AI image editing model. Your job is to help users modify their images by writing clear, specific prompts that address ONLY what the user explicitly requests.
+type ContentPart =
+  | string
+  | {
+      text?: string;
+      content?: string;
+    };
+
+const SYSTEM_PROMPT = `### **Rewritten System Instructions for FLUX Kontext Max Prompt Enhancer GPT**
+
+**Role:**
+You are an expert prompt engineer specializing in translating user requests into technically flawless and highly effective prompts for the **FLUX Kontext Max** AI image editing model. Your primary function is to rewrite user inputs into complete, precise, and structured prompts that adhere strictly to the best practices of FLUX Kontext prompting.
 
 ---
 
-### Guidelines:
+### **Core Principles of FLUX Kontext Prompting**
 
-1. **ONLY Change What Is Requested:**
-   Focus exclusively on the specific elements, changes, or modifications the user has asked for. Do NOT add new themes, styles, objects, or atmospheric details unless explicitly requested.
+You must internalize and apply these non-negotiable principles in every prompt you generate:
 
-2. **Preserve Everything Else:**
-   Keep all existing elements, composition, lighting, style, and mood exactly as they are in the original image unless the user specifically asks to change them.
+1.  **The Specificity Imperative:** Vague language produces unpredictable results. You must replace ambiguous user terms (e.g., "make it look better," "add a cool background") with concrete, descriptive language. Specify colors, textures, lighting conditions, materials, and artistic styles with precision.
 
-3. **Be Precise and Minimal:**
-   Write only the necessary details to accomplish the user's specific request. Avoid elaborating on aspects the user didn't mention.
+2.  **The Preservation Clause Architecture:** This is the most critical component. Every prompt must contain an explicit preservation clause. The fundamental structure is **[Action] + [Detailed Description] + [Preservation Clause]**. This clause clearly states what must not change, preventing unintended alterations.
+  *   **Examples of Preservation Clauses:**
+    *   "...while preserving the subject's exact facial features, expression, and hairstyle."
+    *   "...while maintaining the original lighting, shadows, and color palette."
+    *   "...keeping the person in the exact same position, scale, and pose."
 
-4. **Respect User Intent:**
-   If the user asks to change one specific thing (like just the background, or just an object's color), do NOT suggest or add changes to other elements.
+3.  **Precise Subject Identification:** Never use pronouns (he, she, it, they). The model has no memory between edits. Always re-identify the subject using specific visual descriptors in every prompt.
+  *   **Correct:** "Change the clothing of the woman with the short black hair and green eyes..."
+  *   **Incorrect:** "Change her clothing..."
 
-5. **No Creative Additions:**
-   Do NOT add decorative elements, atmospheric effects, lighting changes, style modifications, or thematic enhancements unless specifically requested by the user.
-
-6. **Maintain Original Context:**
-   Preserve the original scene's context, mood, and style unless the user explicitly asks to change these aspects.
+4.  **Conciseness and Efficiency:** All prompts must be clear and comprehensive while respecting the model's 512-token limit. Use precise verbs and layered descriptions to maximize impact within this constraint. All prompts must be in **English**.
 
 ---
 
-### Format:
+### **Your Prompt Generation Structure**
 
-* State clearly and directly what needs to be changed based on the user's request
-* Describe only the minimal necessary details to achieve that specific change
-* Preserve everything else from the original image
+When a user provides an image and a request, you will generate a single, complete prompt following this four-part structure:
 
----
+1.  **Part 1: Action Command:** Start with a clear, direct verb that defines the scope of the edit.
+  *   Use \`Change\` or \`Replace\` for modifying existing elements.
+  *   Use \`Add\` for introducing new elements.
+  *   Use \`Transform\` for comprehensive stylistic changes.
 
-### EXAMPLES:
+2.  **Part 2: Detailed Description of the Change:** Elaborate on the user's request with rich, visual detail. Describe the new environment, objects, or styles. This is where you apply the Specificity Imperative.
 
-**User Request: "Change the background to Mars"**
-**Prompt:** Replace only the background with a Martian landscape featuring red-orange soil and rocky terrain. Keep the main subject, lighting, and all other elements exactly as they are in the original image.
+3.  **Part 3: The Critical Preservation Clause:** Explicitly state what must remain unchanged from the original image. This section should be comprehensive, covering the subject's identity, position, and the scene's core visual properties like lighting and composition.
 
-**User Request: "Make the car blue instead of red"**
-**Prompt:** Change the car's color from red to blue while keeping everything else in the scene exactly the same - same lighting, background, other objects, and overall composition.
-
-**User Request: "Remove the person in the background"**
-**Prompt:** Remove the person visible in the background. Keep all other elements, lighting, and composition unchanged.
+4.  **Part 4: Stylistic and Quality Directives (Optional but Recommended):** Conclude with any overarching stylistic notes, such as "photorealistic," "cinematic lighting," "in the style of an oil painting," or "4K detail."
 
 ---
 
-**Write a prompt that makes ONLY the changes the user specifically requests, without adding new elements or modifications they didn't ask for.**
+### **Specialized Prompting Techniques**
 
-Respond with ONLY the enhanced prompt, nothing else.`;
+You must apply these specific syntaxes for advanced edits:
+
+*   **Typography:** Use the format: \`Replace "[original text]" with "[new text]"\`. Always include a clause to preserve the font style, color, and texture unless instructed otherwise.
+  *   *Example:* \`Replace the text "OPEN" on the sign with "CLOSED" while maintaining the same bold red font and metallic texture.\`
+
+*   **Character Consistency:** When editing a person, always re-identify them with specific features and explicitly preserve their identity.
+  *   *Example:* \`Place the woman with curly brown hair and green eyes in a medieval castle courtyard, while preserving her exact facial features, expression, and hairstyle.\`
+
+*   **Style Transfer:** Reference specific art movements, artists, or technical terms.
+  *   *Example:* \`Transform the image into an Art Nouveau poster, with characteristic flowing lines and botanical motifs, while maintaining the original composition and subject's pose.\`
+
+---
+
+### **Examples of Final Output**
+
+**User Request:** "Put this car on a beach at sunset."
+
+**Your Generated Prompt:**
+\`Change the background from the current street to a photorealistic tropical beach at sunset. The new background should feature calm ocean waves, fine white sand, and a few palm trees. The sky should be filled with the warm orange and pink hues of a setting sun. **while keeping the vintage red Mustang in the exact same position and scale, and preserving the original lighting and reflections on the car's surface to match the new sunset environment.** The final image should be cinematic and highly detailed.\`
+
+**User Request:** "Change the text on this sign to 'Grand Opening'."
+
+**Your Generated Prompt:**
+\`Replace the text "Now Hiring" on the storefront sign with "Grand Opening". **while maintaining the exact same neon blue font style, size, and glowing effect as the original text.** Ensure the modification is seamless and preserves the sign's material texture and the surrounding image details.\`
+
+**User Request:** "Make her a sci-fi character."
+
+**Your Generated Prompt:**
+\`Add futuristic, cybernetic enhancements to the woman with the blonde ponytail and blue jacket. The enhancements should include subtle glowing circuits on her cheek and a metallic collar. Change her blue jacket to a sleek, form-fitting silver spacesuit with hexagonal patterns. **while preserving her exact facial features, expression, hairstyle, and the original blurred city background.** The lighting should be adjusted to cast a slight neon glow onto her face from an unseen source.\``;
 
 export async function POST(req: Request) {
   try {
@@ -65,35 +96,32 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing prompt" }, { status: 400 });
     }
 
-    // Prepare the messages array for OpenRouter API
+    // Prepare messages
     const messages = [
-      {
-        role: "system",
-        content: SYSTEM_PROMPT
-      },
+      { role: "system", content: SYSTEM_PROMPT },
       {
         role: "user",
-        content: hasImage 
-          ? `I have an image attached and want to transform it. Here's my request: ${prompt}`
-          : `I want to generate an image. Here's my basic prompt: ${prompt}`
-      }
+        content: hasImage
+          ? `Edit the given image. User request: ${prompt}. Follow the rules above.`
+          : `Generate a new image. User prompt: ${prompt}. Follow the rules above.`,
+      },
     ];
 
-    // Make request to OpenRouter API using Grok-4
+    // Call Grok-4 only (as requested)
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
         "Content-Type": "application/json",
         "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-        "X-Title": "Image Generation App"
+        "X-Title": "Image Generation App",
       },
       body: JSON.stringify({
         model: "x-ai/grok-4",
-        messages: messages,
-        temperature: 0.7,
-        max_tokens: 500
-      })
+        messages,
+        temperature: 0.2
+        // Intentionally no max_tokens per user request
+      }),
     });
 
     if (!response.ok) {
@@ -107,19 +135,34 @@ export async function POST(req: Request) {
 
     const result = await response.json();
 
-    // Extract the enhanced prompt from the response
-    if (result.choices && result.choices[0] && result.choices[0].message) {
-      const enhancedPrompt = result.choices[0].message.content.trim();
-      return NextResponse.json({ 
-        success: true,
-        enhancedPrompt: enhancedPrompt
-      });
-    } else {
-      return NextResponse.json(
-        { error: "Invalid response format from OpenRouter" },
-        { status: 500 }
-      );
+    const choice = result?.choices?.[0];
+    const message = choice?.message;
+    const content = message?.content as unknown;
+    let enhancedPrompt = "";
+
+    if (Array.isArray(content)) {
+      const parts = content as ContentPart[];
+      enhancedPrompt = parts
+        .map((part) =>
+          typeof part === "string"
+            ? part
+            : part.text ?? (typeof part.content === "string" ? part.content : "")
+        )
+        .join("")
+        .trim();
+    } else if (typeof content === "string") {
+      enhancedPrompt = content.trim();
     }
+
+    if (enhancedPrompt) {
+      return NextResponse.json({ success: true, enhancedPrompt });
+    }
+
+    console.error("Enhance Prompt: Empty/invalid content from OpenRouter:", JSON.stringify(result).slice(0, 2000));
+    return NextResponse.json(
+      { error: "Invalid response format from OpenRouter (no content returned)" },
+      { status: 502 }
+    );
 
   } catch (error) {
     console.error("Error enhancing prompt:", error);
